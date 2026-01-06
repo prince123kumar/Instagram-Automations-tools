@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Reels AI Automation - Dashboard</title>
+    <style>
+        /* ========== RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+            border-radius: 50%;
+        }
+
+        .bg-animation span:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .bg-animation span:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .bg-animation span:nth-child(4) { left: 40%; animation-delay: 6s; }
+        .bg-animation span:nth-child(5) { left: 50%; animation-delay: 8s; }
+        .bg-animation span:nth-child(6) { left: 60%; animation-delay: 10s; }
+        .bg-animation span:nth-child(7) { left: 70%; animation-delay: 12s; }
+        .bg-animation span:nth-child(8) { left: 80%; animation-delay: 14s; }
+        .bg-animation span:nth-child(9) { left: 90%; animation-delay: 16s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ========== SEARCH CARD ========== */
+        .search-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-group:hover {
+            background: #e8ebff;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ========== LOADING SPINNER ========== */
+        .loading-container {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .loading-container.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 30px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .loading-subtext {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+        }
+
+        /* ========== RESULTS SECTION ========== */
+        .results-section {
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-header h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-export {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 25px rgba(56, 239, 125, 0.3);
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(56, 239, 125, 0.4);
+        }
+
+        .btn-export.json {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-export.json:hover {
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-export.csv {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+        }
+
+        .btn-export.csv:hover {
+            box-shadow: 0 12px 35px rgba(245, 87, 108, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ========== REEL CARDS ========== */
+        .reels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .reel-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            animation: fadeInScale 0.6s ease-out backwards;
+        }
+
+        .reel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .reel-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+
+        .reel-header h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .reel-url {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            word-break: break-all;
+        }
+
+        .reel-content {
+            padding: 25px;
+        }
+
+        .content-section {
+            margin-bottom: 25px;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-section h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-list {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .content-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .content-item:last-child {
+            border-bottom: none;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .btn-download {
+            width: 100%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .download-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-action.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-action.secondary:hover {
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-action.download {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .btn-action.download:hover {
+            box-shadow: 0 8px 25px rgba(56, 239, 125, 0.4);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            animation: slideInRight 0.4s ease-out;
+            display: none;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.hide {
+            animation: slideOutRight 0.4s ease-out forwards;
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* Download Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .download-modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #667eea;
+        }
+
+        .downloader-option {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .downloader-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .downloader-option h4 {
+            color: #667eea;
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .downloader-option p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .downloader-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* ========== ERROR MESSAGE ========== */
+        .error-message {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: shake 0.5s ease-out;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .error-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .error-message h3 {
+            color: #f5576c;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .error-message p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .search-card {
+                padding: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .reels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .download-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .download-modal {
+                padding: 25px;
+            }
+
+            .toast {
+                right: 15px;
+                bottom: 15px;
+                max-width: calc(100% - 30px);
+            }
+
+            .export-buttons {
+                flex-direction: column;
+            }
+
+            .btn-export {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎬</div>
+            </div>
+            <h1>Instagram Reels AI Automation</h1>
+            <p>Generate captions, keywords, and hashtags for Instagram Reels using advanced AI technology</p>
+        </header>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+
+        <!-- Download Modal -->
+        <div class="modal-overlay" id="downloadModal">
+            <div class="download-modal">
+                <div class="modal-header">
+                    <h3>📥 Download Reel</h3>
+                    <button class="modal-close" onclick="closeDownloadModal()">&times;</button>
+                </div>
+                <div id="downloaderOptions"></div>
+            </div>
+        </div>
+
+        <!-- Search Form Card -->
+        <div class="search-card">
+            <form class="search-form" id="searchForm">
+                <div class="form-group">
+                    <label for="keyword">🔍 Enter Keyword or Niche</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🎯</span>
+                        <input 
+                            type="text" 
+                            id="keyword" 
+                            placeholder="e.g., fitness, food, travel, fashion..." 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">👤 Instagram Username</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="your_username" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">🔒 Instagram Password</label>
+                        <input 
+                            type="text" 
+                            id="password" 
+                            placeholder="your_password" 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="maxProfiles">📊 Max Profiles</label>
+                        <input 
+                            type="text" 
+                            id="maxProfiles" 
+                            value="10" 
+                            placeholder="1-50"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxReels">🎥 Max Reels per Profile</label>
+                        <input 
+                            type="text" 
+                            id="maxReels" 
+                            value="20" 
+                            placeholder="1-100"
+                        >
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="aiContent" checked>
+                    <label for="aiContent">🤖 Generate AI Captions, Keywords & Hashtags</label>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    ✨ Start AI Analysis
+                </button>
+            </form>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-container" id="loadingContainer">
+            <div class="spinner"></div>
+            <div class="loading-text">Processing your request...</div>
+            <div class="loading-subtext">This may take a few minutes</div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <div class="error-icon">⚠️</div>
+            <h3>Oops! Something went wrong</h3>
+            <p id="errorText"></p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="results-header">
+                <h2>🎉 Results</h2>
+                <div class="export-buttons">
+                    <button class="btn-export json" onclick="exportAsJSON()">
+                        📄 Export as JSON
+                    </button>
+                    <button class="btn-export csv" onclick="exportAsCSV()">
+                        📊 Export as CSV
+                    </button>
+                    <button class="btn-export" onclick="exportAsTXT()">
+                        📝 Export as TXT
+                    </button>
+                </div>
+                <div class="stats-grid" id="statsGrid"></div>
+            </div>
+            <div class="reels-grid" id="reelsGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIGURATION ==========
+        const API_BASE_URL = 'http://localhost:8000';
+
+        // Global variable to store results data
+        let currentResultsData = null;
+
+        // ========== DOM ELEMENTS ==========
+        const searchForm = document.getElementById('searchForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loadingContainer = document.getElementById('loadingContainer');
+        const resultsSection = document.getElementById('resultsSection');
+        const errorMessage = document.getElementById('errorMessage');
+        const reelsGrid = document.getElementById('reelsGrid');
+        const statsGrid = document.getElementById('statsGrid');
+
+        // ========== UTILITY FUNCTIONS ==========
+        function showLoading() {
+            loadingContainer.classList.add('active');
+            resultsSection.classList.remove('active');
+            errorMessage.classList.remove('active');
+            submitBtn.disabled = true;
+        }
+
+        function hideLoading() {
+            loadingContainer.classList.remove('active');
+            submitBtn.disabled = false;
+        }
+
+        function showError(message) {
+            hideLoading();
+            errorMessage.classList.add('active');
+            document.getElementById('errorText').textContent = message;
+        }
+
+        function showResults() {
+            hideLoading();
+            resultsSection.classList.add('active');
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    toast.classList.remove('show', 'hide');
+                }, 400);
+            }, 3000);
+        }
+
+        // ========== EXPORT FUNCTIONS ==========
+        function exportAsJSON() {
+            if (!currentResultsData) {
+                showToast('❌ No data to export');
+                return;
+            }
+
+            const exportData = {
+                metadata: {
+                    exported_at: new Date().toISOString(),
+                    keyword: document.getElementById('keyword').value,
+                    stats: currentResultsData.stats
+                },
+                reels: currentResultsData.results.map(profile => ({
+                    profile: profile.profile,
+                    reels: profile.reels.map(reel => ({
+                        url: reel.reel_url || reel,
+                        captions: reel.captions || [],
+                        keywords: reel.keywords || [],
+                        hashtags: reel.hashtags || []
+                    }))
+                }))
+            };
+
+            const jsonString = JSON.stringify(exportData, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `instagram_reels_export_${Date.now()}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('✅ JSON file downloaded successfully!');
+        }
+
+        function exportAsCSV() {
+            if (!currentResultsData) {
+                showToast('❌ No data to export');
+                return;
+            }
+
+            let csvContent = 'Profile,Reel URL,Captions,Keywords,Hashtags\n';
+
+            currentResultsData.results.forEach(profile => {
+                profile.reels.forEach(reel => {
+                    const url = reel.reel_url || reel;
+                    const captions = (reel.captions || []).join(' | ');
+                    const keywords = (reel.keywords || []).join(' | ');
+                    const hashtags = (reel.hashtags || []).join(' | ');
+
+                    csvContent += `"${profile.profile}","${url}","${captions}","${keywords}","${hashtags}"\n`;
+                });
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `instagram_reels_export_${Date.now()}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('✅ CSV file downloaded successfully!');
+        }
+
+        function exportAsTXT() {
+            if (!currentResultsData) {
+                showToast('❌ No data to export');
+                return;
+            }
+
+            let txtContent = '='.repeat(60) + '\n';
+            txtContent += 'INSTAGRAM REELS AI AUTOMATION - EXPORT REPORT\n';
+            txtContent += '='.repeat(60) + '\n\n';
+            txtContent += `Exported: ${new Date().toLocaleString()}\n`;
+            txtContent += `Keyword: ${document.getElementById('keyword').value}\n\n`;
+
+            txtContent += '--- STATISTICS ---\n';
+            const stats = currentResultsData.stats || {};
+            txtContent += `Profiles Scraped: ${stats.public_profiles_scraped || 0}\n`;
+            txtContent += `Total Reels: ${stats.total_reels_collected || 0}\n`;
+            txtContent += `Private Profiles Skipped: ${stats.private_profiles_skipped || 0}\n`;
+            txtContent += `AI Content Generated: ${stats.ai_content_generated ? 'Yes' : 'No'}\n\n`;
+
+            currentResultsData.results.forEach((profile, idx) => {
+                txtContent += '='.repeat(60) + '\n';
+                txtContent += `PROFILE ${idx + 1}: @${profile.profile}\n`;
+                txtContent += '='.repeat(60) + '\n\n';
+
+                profile.reels.forEach((reel, reelIdx) => {
+                    txtContent += `--- REEL ${reelIdx + 1} ---\n`;
+                    txtContent += `URL: ${reel.reel_url || reel}\n\n`;
+
+                    if (reel.captions && reel.captions.length > 0) {
+                        txtContent += 'CAPTIONS:\n';
+                        reel.captions.forEach((caption, i) => {
+                            txtContent += `  ${i + 1}. ${caption}\n`;
+                        });
+                        txtContent += '\n';
+                    }
+
+                    if (reel.keywords && reel.keywords.length > 0) {
+                        txtContent += 'KEYWORDS:\n';
+                        txtContent += `  ${reel.keywords.join(', ')}\n\n`;
+                    }
+
+                    if (reel.hashtags && reel.hashtags.length > 0) {
+                        txtContent += 'HASHTAGS:\n';
+                        txtContent += `  ${reel.hashtags.join(' ')}\n\n`;
+                    }
+
+                    txtContent += '\n';
+                });
+            });
+
+            const blob = new Blob([txtContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `instagram_reels_export_${Date.now()}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('✅ TXT file downloaded successfully!');
+        }
+
+        // ========== DOWNLOAD REEL FUNCTION ==========
+        let currentReelUrl = '';
+
+        function openDownloadModal(reelUrl) {
+            currentReelUrl = reelUrl;
+            const modal = document.getElementById('downloadModal');
+            const optionsContainer = document.getElementById('downloaderOptions');
+            
+            const downloaders = [
+                {
+                    name: 'SnapInsta',
+                    description: 'Fast and reliable Instagram downloader',
+                    badge: 'Recommended',
+                    url: `https://snapinsta.app/`
+                },
+                {
+                    name: 'SaveFrom.net',
+                    description: 'Download videos from Instagram easily',
+                    badge: 'Popular',
+                    url: `https://en.savefrom.net/download-from-instagram`
+                },
+                {
+                    name: 'InstaDownloader',
+                    description: 'Simple Instagram video & photo downloader',
+                    badge: 'Easy',
+                    url: `https://instadownloader.net/`
+                },
+                {
+                    name: 'IG Downloader',
+                    description: 'High quality Instagram downloads',
+                    badge: 'HD Quality',
+                    url: `https://igram.world/`
+                }
+            ];
+            
+            optionsContainer.innerHTML = downloaders.map(downloader => `
+                <div class="downloader-option" onclick="openDownloader('${downloader.url}')">
+                    <h4>${downloader.name} <span class="downloader-badge">${downloader.badge}</span></h4>
+                    <p>${downloader.description}</p>
+                </div>
+            `).join('');
+            
+            optionsContainer.innerHTML += `
+                <div class="downloader-option" onclick="copyReelUrlFromModal()">
+                    <h4>📋 Copy URL <span class="downloader-badge">Manual</span></h4>
+                    <p>Copy URL and paste it in any downloader website</p>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.remove('active');
+        }
+
+        function openDownloader(downloaderUrl) {
+            navigator.clipboard.writeText(currentReelUrl).then(() => {
+                showToast('📋 Reel URL copied! Opening downloader...');
+            });
+            
+            window.open(downloaderUrl, '_blank');
+            closeDownloadModal();
+        }
+
+        function copyReelUrlFromModal() {
+            navigator.clipboard.writeText(currentReelUrl).then(() => {
+                showToast('📋 Reel URL copied to clipboard!');
+                closeDownloadModal();
+            }).catch(err => {
+                showToast('❌ Failed to copy URL');
+                console.error('Copy failed:', err);
+            });
+        }
+
+        function openReelInNewTab(reelUrl) {
+            window.open(reelUrl, '_blank');
+            showToast('🎬 Reel opened in new tab!');
+        }
+
+        function copyReelUrl(reelUrl) {
+            navigator.clipboard.writeText(reelUrl).then(() => {
+                showToast('📋 Reel URL copied to clipboard!');
+            }).catch(err => {
+                showToast('❌ Failed to copy URL');
+                console.error('Copy failed:', err);
+            });
+        }
+
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('downloadModal');
+            if (event.target === modal) {
+                closeDownloadModal();
+            }
+        });
+
+        // ========== CREATE REEL CARD ==========
+        function createReelCard(reel, profileName) {
+            const card = document.createElement('div');
+            card.className = 'reel-card';
+            card.style.animationDelay = `${Math.random() * 0.3}s`;
+
+            let contentHTML = '';
+
+            if (reel.captions && reel.captions.length > 0) {
+                contentHTML += `
+                    <div class="content-section">
+                        <h4>💬 AI-Generated Captions</h4>
+                        <div class="content-list">
+                            ${reel.captions.map(caption => 
+                                `<div class="content-item">${caption}</div>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (reel.keywords && reel.keywords.length > 0) {
+                contentHTML += `
+                    <div class="content-section">
+                        <h4>🔑 Keywords</h4>
+                        <div class="tag-container">
+                            ${reel.keywords.map(keyword => 
+                                `<span class="tag">${keyword}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (reel.hashtags && reel.hashtags.length > 0) {
+                contentHTML += `
+                    <div class="content-section">
+                        <h4>🏷️ Hashtags</h4>
+                        <div class="tag-container">
+                            ${reel.hashtags.map(tag => 
+                                `<span class="tag">${tag}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (!contentHTML) {
+                contentHTML = `
+                    <div class="content-section">
+                        <p>No AI content generated for this reel</p>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="reel-header">
+                    <h3>@${profileName}</h3>
+                    <div class="reel-url">${reel.reel_url || reel}</div>
+                </div>
+                <div class="reel-content">
+                    ${contentHTML}
+                    <div class="download-actions">
+                        <button class="btn-action download" onclick="openDownloadModal('${reel.reel_url || reel}')">
+                            ⬇️ Download
+                        </button>
+                        <button class="btn-action" onclick="openReelInNewTab('${reel.reel_url || reel}')">
+                            🔗 Open
+                        </button>
+                        <button class="btn-action secondary" onclick="copyReelUrl('${reel.reel_url || reel}')">
+                            📋 Copy
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // ========== POLL JOB STATUS ==========
+        async function pollJobStatus(jobId) {
+            const maxAttempts = 180;
+            let attempts = 0;
+
+            const poll = setInterval(async () => {
+                attempts++;
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/status/${jobId}`);
+                    const data = await response.json();
+
+                    if (data.status === 'completed') {
+                        clearInterval(poll);
+                        displayResults(data);
+                    } else if (data.status === 'failed') {
+                        clearInterval(poll);
+                        showError(data.error || 'Job failed. Please try again.');
+                    } else if (attempts >= maxAttempts) {
+                        clearInterval(poll);
+                        showError('Request timed out. Please try again.');
+                    }
+                } catch (error) {
+                    clearInterval(poll);
+                    showError('Failed to fetch job status: ' + error.message);
+                }
+            }, 5000);
+        }
+
+        // ========== DISPLAY RESULTS ==========
+        function displayResults(data) {
+            if (!data.results || data.results.length === 0) {
+                showError('No reels found. Try a different keyword or adjust your settings.');
+                return;
+            }
+
+            currentResultsData = data;
+
+            const stats = data.stats || {};
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.public_profiles_scraped || 0}</div>
+                    <div class="stat-label">Profiles Scraped</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.total_reels_collected || 0}</div>
+                    <div class="stat-label">Reels Found</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.private_profiles_skipped || 0}</div>
+                    <div class="stat-label">Private Skipped</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.ai_content_generated ? 'Yes' : 'No'}</div>
+                    <div class="stat-label">AI Content</div>
+                </div>
+            `;
+
+            reelsGrid.innerHTML = '';
+            data.results.forEach(profile => {
+                profile.reels.forEach(reel => {
+                    const card = createReelCard(reel, profile.profile);
+                    reelsGrid.appendChild(card);
+                });
+            });
+
+            showResults();
+        }
+
+        // ========== FORM SUBMISSION ==========
+        searchForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const keyword = document.getElementById('keyword').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const maxProfiles = parseInt(document.getElementById('maxProfiles').value) || 10;
+            const maxReels = parseInt(document.getElementById('maxReels').value) || 20;
+            const generateAI = document.getElementById('aiContent').checked;
+
+            if (!keyword || !username || !password) {
+                showError('Please fill in all required fields');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/scrape`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        keyword: keyword,
+                        max_profiles: maxProfiles,
+                        max_reels_per_profile: maxReels,
+                        min_relevance_score: 30,
+                        use_autosuggest: true,
+                        headless: true,
+                        generate_ai_content: generateAI
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+
+                if (data.job_id) {
+                    pollJobStatus(data.job_id);
+                } else {
+                    throw new Error('No job ID returned from API');
+                }
+
+            } catch (error) {
+                showError('Failed to connect to API: ' + error.message);
+            }
+        });
+
+        window.openDownloadModal = openDownloadModal;
+        window.closeDownloadModal = closeDownloadModal;
+        window.openDownloader = openDownloader;
+        window.copyReelUrlFromModal = copyReelUrlFromModal;
+        window.openReelInNewTab = openReelInNewTab;
+        window.copyReelUrl = copyReelUrl;
+        window.exportAsJSON = exportAsJSON;
+        window.exportAsCSV = exportAsCSV;
+        window.exportAsTXT = exportAsTXT;
+
+        console.log('🚀 Instagram Reels AI Automation Dashboard loaded');
+        console.log('📡 API Base URL:', API_BASE_URL);
+    </script>
+</body>
+</html>
+
+
